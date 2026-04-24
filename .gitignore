@@ -1,0 +1,15 @@
+## .NET build artifacts
+bin/
+obj/
+*.user
+*.suo
+*.userprefs
+*.pdb
+
+## Rider / VS / VSCode
+.vs/
+.idea/
+.vscode/
+
+## Published standalone exe (regenerate with `dotnet publish`)
+/EZLang.exe

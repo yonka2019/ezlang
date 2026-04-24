@@ -1,0 +1,63 @@
+<Window x:Class="EZLang.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="EZLang — Keyboard Layout Converter"
+        Icon="icon.ico"
+        Width="720" Height="520" MinWidth="480" MinHeight="360">
+    <Grid Margin="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <DockPanel Grid.Row="0" LastChildFill="False" Margin="0,0,0,4">
+            <TextBlock Text="Input" FontWeight="SemiBold" VerticalAlignment="Center"/>
+            <ComboBox x:Name="FromLang" DockPanel.Dock="Right" Width="140"
+                      SelectionChanged="Lang_Changed">
+                <ComboBoxItem Content="Auto-detect"/>
+                <ComboBoxItem Content="English"/>
+                <ComboBoxItem Content="Hebrew"/>
+                <ComboBoxItem Content="Russian"/>
+            </ComboBox>
+            <TextBlock Text="From:" DockPanel.Dock="Right"
+                       VerticalAlignment="Center" Margin="0,0,6,0"/>
+            <TextBlock x:Name="DetectedLabel" DockPanel.Dock="Right"
+                       VerticalAlignment="Center" Margin="12,0,0,0"
+                       Foreground="#555" FontStyle="Italic"/>
+        </DockPanel>
+
+        <TextBox x:Name="InputBox" Grid.Row="1"
+                 AcceptsReturn="True" TextWrapping="Wrap"
+                 VerticalScrollBarVisibility="Auto"
+                 FontSize="14" TextChanged="Input_Changed"/>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="0,8,0,8">
+            <Button Content="Swap ⇅" Padding="10,4" Click="Swap_Click"/>
+            <Button Content="Clear" Padding="10,4" Margin="6,0,0,0" Click="Clear_Click"/>
+            <Button Content="Copy output" Padding="10,4" Margin="6,0,0,0" Click="Copy_Click"/>
+            <TextBlock x:Name="Status" Margin="12,0,0,0"
+                       VerticalAlignment="Center" Foreground="#1a7f37"/>
+        </StackPanel>
+
+        <DockPanel Grid.Row="3" LastChildFill="False" Margin="0,0,0,4">
+            <TextBlock Text="Output" FontWeight="SemiBold" VerticalAlignment="Center"/>
+            <ComboBox x:Name="ToLang" DockPanel.Dock="Right" Width="120"
+                      SelectionChanged="Lang_Changed">
+                <ComboBoxItem Content="English"/>
+                <ComboBoxItem Content="Hebrew"/>
+                <ComboBoxItem Content="Russian"/>
+            </ComboBox>
+            <TextBlock Text="To:" DockPanel.Dock="Right"
+                       VerticalAlignment="Center" Margin="0,0,6,0"/>
+        </DockPanel>
+
+        <TextBox x:Name="OutputBox" Grid.Row="4"
+                 AcceptsReturn="True" TextWrapping="Wrap" IsReadOnly="True"
+                 Background="#F4F4F4"
+                 VerticalScrollBarVisibility="Auto"
+                 FontSize="14"/>
+    </Grid>
+</Window>
